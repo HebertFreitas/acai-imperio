@@ -723,7 +723,7 @@ main > section, .faixa, .rodape { position: relative; z-index: 2; }
   .flutuante svg { width: 20px; height: 20px; }
   /* a dica de rolagem e os flutuantes ficavam por cima do botão do hero */
   .hero__rolar { display: none; }
-  .hero__rodape { padding-bottom: 84px; }
+  .hero__rodape { padding-bottom: 12px; }
   .hero__wordmark-crop { width: min(86vw, 1180px); }
   .hero__rota { font-size: 5.4vw; }
   .tela__lado { max-width: 100%; }
