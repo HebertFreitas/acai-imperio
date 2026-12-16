@@ -255,12 +255,12 @@ body::after {
   background: radial-gradient(130% 95% at 50% 48%, transparent 42%, rgba(9, 7, 30, .72));
 }
 
-.tela { position: relative; z-index: 1; height: 100vh; min-height: 620px; padding: calc(var(--cab) + 1vh) var(--margem) 4.5vh; }
+.tela { position: relative; z-index: 1; height: 100vh; height: 100dvh; min-height: 620px; padding: calc(var(--cab) + 1vh) var(--margem) 4.5vh; }
 .tela__conteudo { position: relative; height: 100%; }
 
 /* Com o JS confirmado, as telas viram camadas num palco preso e o scroll troca uma pela outra */
 .coreografia .hero { height: 600vh; }
-.coreografia .hero__palco { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.coreografia .hero__palco { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; }
 .coreografia .tela { position: absolute; inset: 0; height: auto; min-height: 0; }
 /* A classe "coreografia" já nasce no <head> (antes da 1ª pintura). Até o site.js montar a linha do tempo
    e marcar "hero-pronto", as telas 2 a 4 ficam guardadas, senão apareceriam sobrepostas à 1 por um instante.
@@ -756,10 +756,10 @@ main > section, .faixa, .rodape { position: relative; z-index: 2; }
   /* Tela 3 no celular: ícone ao lado do texto (bem mais baixo que empilhado) e a fila termina acima dos
      botões flutuantes, que cobriam o "OWN FLEET". A altura total não cresce: o pote continua com a
      faixa livre entre o título e os ícones que o RETRATO do pote.js procura. */
-  .icones-circulo { gap: 10px; padding-bottom: 80px; }
-  .icone-circulo { flex-direction: row; align-items: center; width: auto; gap: 14px; text-align: left; }
-  .icone-circulo__disco { width: 52px; height: 52px; }
-  .icone-circulo__disco svg { width: 26px; height: 26px; }
+  .icones-circulo { gap: 8px; padding-bottom: 8px; }
+  .icone-circulo { flex-direction: row; align-items: center; width: auto; gap: 12px; text-align: left; }
+  .icone-circulo__disco { width: 44px; height: 44px; }
+  .icone-circulo__disco svg { width: 22px; height: 22px; }
   /* selo menor e no canto para preservar a área da imagem */
   .futuro__selo { width: 96px; height: 96px; right: 4%; top: -4%; font-size: .78rem; }
 }
