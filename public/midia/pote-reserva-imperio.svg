@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 900" role="img" aria-label="Açaí Império">
+ <defs><linearGradient id="cup" x2="1"><stop stop-color="#1f0828"/><stop offset=".32" stop-color="#662971"/><stop offset=".7" stop-color="#3d164c"/><stop offset="1" stop-color="#1b0823"/></linearGradient><linearGradient id="lid" x2="0" y2="1"><stop stop-color="#8f6a9c"/><stop offset=".2" stop-color="#4d245a"/><stop offset="1" stop-color="#220c2d"/></linearGradient><filter id="shadow" x="-40%" y="-20%" width="180%" height="160%"><feGaussianBlur stdDeviation="22"/></filter></defs>
+ <ellipse cx="355" cy="820" rx="230" ry="35" fill="#000" opacity=".45" filter="url(#shadow)"/>
+ <path d="M157 226h390l-42 525q-4 42-48 48H248q-44-6-48-48z" fill="url(#cup)" stroke="#a780b1" stroke-width="7"/>
+ <ellipse cx="352" cy="227" rx="196" ry="46" fill="#250c30" stroke="#c5a1cc" stroke-width="9"/>
+ <path d="M137 189q10-72 56-89 159-48 318 0 48 18 57 89l-33 29q-178-51-365 0z" fill="url(#lid)" stroke="#dbbfe0" stroke-width="9"/>
+ <ellipse cx="352" cy="190" rx="217" ry="44" fill="#652c73" stroke="#d8b9df" stroke-width="9"/>
+ <ellipse cx="352" cy="190" rx="188" ry="29" fill="#71367d"/>
+ <text x="352" y="402" text-anchor="middle" fill="#f8f3df" font-family="Arial,sans-serif" font-weight="600" font-size="45">imperio</text>
+ <text x="352" y="425" text-anchor="middle" fill="#f8f3df" font-family="Arial,sans-serif" font-size="9" letter-spacing="1">SUPERFOODS</text>
+ <path d="M229 617h245M229 642h245" stroke="#c9a15a" stroke-width="5" opacity=".8"/>
+</svg>

@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Açaí Império | Açaí em Belo Horizonte</title>
+  <meta name="description" content="Peça Açaí Império em Belo Horizonte. Conheça as unidades Diamante, Barreiro e Jardim Industrial e escolha seu canal de pedido.">
+  <meta name="theme-color" content="#1D1A4D">
+  <meta property="og:locale" content="pt_BR">
+
+  <!-- Compartilhamento. ATENÇÃO: og:image e og:url precisam virar endereço absoluto (https://dominio/...) quando o site for publicado -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Açaí Império">
+  <meta property="og:title" content="Açaí Império | Açaí em Belo Horizonte">
+  <meta property="og:description" content="Açaí Império em Belo Horizonte: conheça as unidades Diamante, Barreiro e Jardim Industrial e peça on-line.">
+  <meta property="og:image" content="/assets/brand/acai-imperio-logo.webp">
+  <meta property="og:url" content="./">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/webp" href="/assets/brand/acai-imperio-logo.webp">
+  <link rel="apple-touch-icon" href="/assets/brand/acai-imperio-logo.webp">
+
+  <!-- Liga a coreografia ANTES da primeira pintura: sem isso, em rede lenta aparece por um instante
+       o layout sem JS (foto em arco, 4 telas empilhadas) até o site.js rodar.
+       "intro-espera" guarda só a tela 1, e por no máximo 1,8 s contados da abertura da página: se o
+       site.js chegar nesse tempo, o título entra animado sem piscar; se não chegar (4G fraco), a tela 1
+       aparece parada e o site.js não anima mais. Antes o hero ficava um campo índigo vazio por ~4,5 s.
+       Rede de segurança: se o site.js não rodar em 8 s (CDN fora), devolve a página estática. -->
+  <script>
+    (function () {
+      var html = document.documentElement;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      html.classList.add('coreografia', 'intro-espera');
+      var agora = window.performance && performance.now ? performance.now() : 0;
+      setTimeout(function () { html.classList.remove('intro-espera'); }, Math.max(0, 1800 - agora));
+      setTimeout(function () { if (!window.__siteRodou) html.classList.remove('coreografia'); }, 8000);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- duas conexões com o jsdelivr: os scripts/CSS clássicos vão sem CORS e não reaproveitam a "crossorigin" (que é a do three) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Montserrat:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.css">
+  <link rel="stylesheet" href="css/estilo.css">
+
+  <!-- three.js por import map: o pote 3D (js/pote.js) importa "three".
+       Build minificado: ~90 KB a menos na rede e ~600 KB a menos de JS pra interpretar. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <!-- Baixa o pote e o three junto com o HTML, em vez de esperar o site.js pedir (cascata de ~0,7 s).
+       Tem que vir DEPOIS do import map, senão o navegador ignora o mapa. -->
+  <link rel="modulepreload" href="js/pote.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="module" src="js/site.js"></script>
+</head>
+<body>
+  <!-- Ícones desenhados à mão, usados com <use>. Um lugar só pra trocar traço/forma. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-whats" viewBox="0 0 24 24"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 8.2c.3-.4.7-.4 1-.1l1 1.6c.2.3.1.7-.1.9l-.6.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.6c.2-.2.6-.3.9-.1l1.6 1c.3.3.3.7-.1 1-.9.9-2.2 1.1-3.3.5a10 10 0 0 1-4.4-4.4c-.6-1.1-.4-2.4.5-3.3z" fill="currentColor"/></symbol>
+      <symbol id="i-pote" viewBox="0 0 24 24"><path d="M5.2 8.6h13.6l-1.3 10.6a2 2 0 0 1-2 1.8H8.5a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M3.8 5.4h16.4v3.2H3.8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M10 13.2c1.4-1.8 3.6-1.6 4.4 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+      <symbol id="i-folha" viewBox="0 0 24 24"><path d="M4.5 19.5C4.5 10.6 10 4.5 20 4.5c0 10-5.8 15.6-14.4 15.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M4.5 19.5l9-9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+      <symbol id="i-floco" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6"/><path d="M9.4 4.2 12 6.6l2.6-2.4M9.4 19.8 12 17.4l2.6 2.4M4.3 10.6l3.4-.9-.8-3.4M19.7 13.4l-3.4.9.8 3.4M4.3 13.4l3.4.9-.8 3.4M19.7 10.6l-3.4-.9.8-3.4"/></g></symbol>
+      <symbol id="i-caminhao" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M2 6h11.5v10.2H2zM13.5 9.4h4.2l3.8 3.6v3.2h-8z"/><circle cx="6.4" cy="17.4" r="1.9" fill="var(--icone-fundo, #fff)"/><circle cx="17.2" cy="17.4" r="1.9" fill="var(--icone-fundo, #fff)"/></g></symbol>
+      <symbol id="i-escudo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.8l7.4 3v5.6c0 4.8-3.1 8.2-7.4 9.8-4.3-1.6-7.4-5-7.4-9.8V5.8z"/><path d="M8.6 12.2l2.4 2.4 4.6-4.8"/></g></symbol>
+      <symbol id="i-termometro" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M10 4.6a2 2 0 0 1 4 0v9.6a4 4 0 1 1-4 0z"/><path d="M12 9.4v7.4M16.8 6h2.6M16.8 9h2.6"/></g></symbol>
+      <symbol id="i-lote" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M4 5.5v13M7 5.5v13M13 5.5v13M19.5 5.5v13" stroke-width="1.6"/><path d="M9.8 5.5v13M16.2 5.5v13" stroke-width="3"/></g></symbol>
+      <symbol id="i-medalha" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M8 2.8h8l-2.2 6.4h-3.6z"/><circle cx="12" cy="15" r="6"/><path d="M12 11.8l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor" stroke-width="1"/></g></symbol>
+      <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.6 3.5l2.6.4 1.3 4-1.9 1.6a11 11 0 0 0 5.9 5.9l1.6-1.9 4 1.3.4 2.6c.1 1-.6 1.9-1.6 2A15.8 15.8 0 0 1 4.6 5.1c.1-1 1-1.7 2-1.6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+      <symbol id="i-email" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></g></symbol>
+      <symbol id="i-insta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></g></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="9.2" width="3.2" height="10.3" rx=".6"/><circle cx="5.6" cy="5.8" r="1.9"/><path d="M10 9.2h3v1.5c.6-1 1.8-1.8 3.5-1.8 2.6 0 3.6 1.7 3.6 4.4v6.2h-3.2v-5.5c0-1.4-.4-2.4-1.7-2.4-1.4 0-2 1-2 2.4v5.5H10z"/></g></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-6.6-5.6-6.6-11a6.6 6.6 0 0 1 13.2 0c0 5.4-6.6 11-6.6 11z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4"/></g></symbol>
+      <symbol id="i-estrela" viewBox="0 0 24 24"><path d="M12 2.5l2.2 7.3 7.3 2.2-7.3 2.2L12 21.5l-2.2-7.3L2.5 12l7.3-2.2z" fill="currentColor"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="pular" href="#story">Pular para o conteúdo</a>
+
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="cabecalho" data-cabecalho>
+    <nav class="cabecalho__nav" aria-label="Navegação principal">
+      <a class="chip" href="#story"><span>Nossa história</span></a>
+      <a class="chip" href="#quality"><span>Qualidade</span></a>
+      <a class="chip" href="#avaliacoes"><span>Avaliações</span></a>
+    </nav>
+    <a class="cabecalho__logo" href="#top" aria-label="Açaí Império, início"><img src="/assets/brand/acai-imperio-escudo.png" alt="" width="1221" height="1288" fetchpriority="high"></a>
+    <div class="cabecalho__acoes">
+      <a class="chip" href="#unidades"><span>Unidades</span></a>
+      <a class="chip chip--destaque" href="#pedidos"><span>Fazer pedido</span></a>
+    </div>
+  </header>
+
+  <!-- Botões flutuantes: sempre à mão, com texto (não só ícone) -->
+  <div class="flutuantes">
+    <a class="flutuante flutuante--whats" href="#pedidos">
+      <svg aria-hidden="true"><use href="#i-pote"/></svg><span>Pedir on-line</span>
+    </a>
+    <a class="flutuante flutuante--pedido" href="#unidades">
+      <svg aria-hidden="true"><use href="#i-pin"/></svg><span>Unidades</span>
+    </a>
+  </div>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <!-- 4 telas. Com JS, viram camadas sobrepostas num palco preso (sticky) e o scroll coreografa
+         a troca em sincronia com o pote 3D. Sem JS, são 4 telas normais, uma embaixo da outra. -->
+    <section class="hero" id="top" aria-label="Açaí Império em Belo Horizonte">
+      <div class="hero__palco">
+        <div class="hero__fundo" aria-hidden="true">
+          <div class="hero__folhas"></div>
+          <div class="hero__brilho"></div>
+          <div class="hero__vinheta"></div>
+        </div>
+
+        <!-- Reserva quando não tem WebGL / o pote não carrega: foto recortada no lugar do pote -->
+        <figure class="pote-reserva">
+          <!-- prioridade baixa: com WebGL essa foto nem aparece, e não pode brigar por banda com a fonte e o pote -->
+          <img src="midia/pote-reserva-imperio.svg" alt="Mockup provisório Açaí Império" width="1672" height="1178" fetchpriority="low" decoding="async">
+        </figure>
+
+        <!-- Tela 1 -->
+        <div class="tela tela--1">
+          <div class="tela__conteudo">
+            <!-- caixa só pra saída da tela 1 (rolagem): a legenda em si é da entrada. Duas animações no
+                 mesmo elemento brigavam e a legenda sumia de vez ao voltar pro topo -->
+            <h1 class="hero__titulo" aria-label="Açaí Império">
+              <span class="hero__wordmark-crop"><img class="hero__amazonia hero__wordmark" src="/assets/brand/acai-imperio-wordmark.png" alt="Açaí Império" width="2172" height="724" fetchpriority="high"></span>
+              <span class="hero__rota">
+                <span class="rota__ponta" data-intro>na sua</span>
+                <span class="rota__linha" aria-hidden="true"></span>
+                <span class="rota__ponta" data-intro>mesa em BH</span>
+              </span>
+            </h1>
+            <div class="hero__rodape">
+              <div class="hero__chamada" data-intro>
+                <p>Açaí cremoso para aproveitar em Belo Horizonte. Escolha sua unidade e peça on-line pelo canal que preferir.</p>
+                <a class="botao botao--amarelo" href="#pedidos"><span class="botao__texto">Escolha onde pedir</span><span class="botao__seta"><svg aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+              </div>
+              <p class="hero__rolar" data-intro aria-hidden="true"><span>Deslize</span><span class="hero__rolar-linha"></span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tela 2: pote à direita, texto à esquerda -->
+        <div class="tela tela--2">
+          <div class="tela__conteudo tela__lado">
+            <p class="rotulo rotulo--claro">01 — Origem</p>
+            <h2 class="titulo-tela" data-acende>Sabor brasileiro.</h2>
+            <p class="hero__manifesto" data-acende>Cremoso, marcante e cheio de sabor: um açaí para fazer parte dos seus momentos em Belo Horizonte.</p>
+          </div>
+        </div>
+
+        <!-- Tela 3: pote no centro, título texturizado em cima, 3 ícones embaixo -->
+        <div class="tela tela--3">
+          <div class="tela__conteudo">
+            <p class="rotulo rotulo--claro tela3__rotulo">02 — Qualidade</p>
+            <h2 class="titulo-tela titulo-textura" data-split="letras">Cuidado em cada detalhe.</h2>
+            <p class="tela3__texto">Da escolha da polpa ao cuidado com o congelamento, cada etapa valoriza o sabor e a textura do nosso açaí.</p>
+            <ul class="icones-circulo">
+              <li class="icone-circulo"><span class="icone-circulo__disco"><svg aria-hidden="true"><use href="#i-folha"/></svg></span><span><strong>Polpa de açaí</strong>Sabor da Amazônia</span></li>
+              <li class="icone-circulo"><span class="icone-circulo__disco"><svg aria-hidden="true"><use href="#i-floco"/></svg></span><span><strong>Bem gelado</strong>Pronto para aproveitar</span></li>
+              <li class="icone-circulo"><span class="icone-circulo__disco"><svg aria-hidden="true"><use href="#i-caminhao"/></svg></span><span><strong>Em BH</strong>Três unidades para você</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tela 4: fica presa enquanto o açaí escorre do pote -->
+        <div class="tela tela--4">
+          <div class="tela__conteudo tela__lado">
+            <p class="rotulo rotulo--claro">03 — Para aproveitar</p>
+            <h2 class="titulo-tela titulo-tela--menor" data-split>Bateu vontade? <span class="destaque-verde">Peça seu açaí.</span></h2>
+            <p class="tela4__texto">Escolha seu sabor e faça seu pedido pelo canal que preferir.</p>
+            <a class="botao botao--creme" href="#pedidos"><span class="botao__texto">Escolha onde pedir</span><span class="botao__seta"><svg aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HISTÓRIA ===================== -->
+    <section class="historia secao-sobe" id="story" data-tema="claro">
+      <!-- Borda de purê: o açaí que o pote derrama "cai" aqui. O site.js faz as gotas crescerem
+           junto com a saída do pote; sem JS fica parada, já escorrida. -->
+      <svg class="historia__escorrido" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-escorre><path d="M0 0H1440V20Q1430 23 1420 20Q1413 20 1413 27V37A9 9 0 0 1 1395 37V27Q1395 20 1388 20Q1355 17 1322 20Q1315 20 1315 27V71A15 15 0 0 1 1285 71V27Q1285 20 1278 20Q1208 23 1138 20Q1131 20 1131 27V49A11 11 0 0 1 1109 49V27Q1109 20 1102 20Q1053 17 1004 20Q997 20 997 27V95A17 17 0 0 1 963 95V27Q963 20 956 20Q903 23 850 20Q843 20 843 27V55A11 11 0 0 1 821 55V27Q821 20 814 20Q753.5 17 693 20Q686 20 686 27V68A14 14 0 0 1 658 68V27Q658 20 651 20Q593 23 535 20Q528 20 528 27V34A8 8 0 0 1 512 34V27Q512 20 505 20Q423.5 17 342 20Q335 20 335 27V59A13 13 0 0 1 309 59V27Q309 20 302 20Q229.5 23 157 20Q150 20 150 27V44A10 10 0 0 1 130 44V27Q130 20 123 20Q61.5 17 0 20Z"/><g class="historia__brilho"><ellipse cx="1293.7" cy="70.3" rx="3" ry="6.8"/><ellipse cx="1115.4" cy="48.5" rx="2.2" ry="5"/><ellipse cx="972.9" cy="94.2" rx="3.4" ry="7.7"/><ellipse cx="827.4" cy="54.5" rx="2.2" ry="5"/><ellipse cx="666.1" cy="67.3" rx="2.8" ry="6.3"/><ellipse cx="316.5" cy="58.4" rx="2.6" ry="5.9"/></g></svg>
+      <div class="historia__topo">
+        <div>
+          <p class="rotulo">Feitos para dar vontade</p>
+          <h2 class="titulo-xl" data-split>Conheça os sabores Supreme</h2>
+        </div>
+        <div class="historia__intro">
+          <p class="lead" data-revela>Combinações cremosas, crocantes e cheias de sabor. Qual vai ser a sua próxima colherada?</p>
+          <div class="selo-giro selo-giro--indigo" aria-hidden="true">
+            <svg class="selo-giro__anel" viewBox="0 0 200 200" data-gira="16">
+              <defs><path id="circulo-campeao" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0"/></defs>
+              <text><textPath href="#circulo-campeao" textLength="474" lengthAdjust="spacing">AÇAÍ IMPÉRIO ✦ BELO HORIZONTE ✦ AÇAÍ IMPÉRIO ✦</textPath></text>
+            </svg>
+            <svg class="selo-giro__centro"><use href="#i-medalha"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <ol class="sabores">
+        <li class="sabor-card" data-inclina="4"><div class="sabor-card__foto sabor-card__foto--morango"><img src="/assets/sabores/morango-supreme.jpg" alt="Morango Supreme" loading="lazy"></div><div class="sabor-card__texto"><span class="sabor-card__num">01</span><p class="marco__quando">Morango Supreme</p><h3>A sobremesa dos sonhos</h3><p>Morango Supreme: a sobremesa dos sonhos! ✨🍓<br>Camadas irresistíveis de morango fresco, creme de morango, Nutella e creme de Ninho, tudo em uma apresentação de tirar o fôlego! 😍🔥</p></div></li>
+        <li class="sabor-card" data-inclina="-4"><div class="sabor-card__foto sabor-card__foto--oreo"><img src="/assets/sabores/oreo-supreme.jpg" alt="Oreo Supreme" loading="lazy"></div><div class="sabor-card__texto"><span class="sabor-card__num">02</span><p class="marco__quando">Oreo Supreme</p><h3>A combinação perfeita</h3><p>A combinação perfeita de açaí cremoso, creme de leite Ninho e muuuito Oreo! 🫶🏽</p></div></li>
+        <li class="sabor-card" data-inclina="4"><div class="sabor-card__foto sabor-card__foto--maltine"><img src="/assets/sabores/maltine-rocks-supreme.jpg" alt="Maltine Rocks Supreme" loading="lazy"></div><div class="sabor-card__texto"><span class="sabor-card__num">03</span><p class="marco__quando">Maltine Rocks Supreme</p><h3>Crocância em cada colherada</h3><p>Açaí geladinho, creme de Ninho, flocos crocantes e muito creme e pó daquele achocolatado crocante que você ama! 🍫✨</p></div></li>
+        <li class="sabor-card" data-inclina="-4"><div class="sabor-card__foto sabor-card__foto--kinder"><img src="/assets/sabores/kinder-supreme.jpg" alt="Kinder Supreme" loading="lazy"></div><div class="sabor-card__texto"><span class="sabor-card__num">04</span><p class="marco__quando">Kinder Supreme</p><h3>Cremoso e crocante</h3><p>Se pelas fotos já está difícil resistir, imagina depois da primeira colherada… 🤤💜 Cremoso, crocante e daquele jeito que só o Açaí Império sabe fazer! 👑</p></div></li>
+        <li class="sabor-card" data-inclina="4"><div class="sabor-card__foto sabor-card__foto--ferrero"><img src="/assets/sabores/ferrero-supreme.jpg" alt="Ferrero Supreme" loading="lazy"></div><div class="sabor-card__texto"><span class="sabor-card__num">05</span><p class="marco__quando">Ferrero Supreme</p><h3>Camadas de puro desejo</h3><p>O Ferrero Supreme chegou ao Açaí Império! Desliza pro lado pra ver de pertinho cada camada desse novo sabor. Depois conta aqui qual foto te deu mais vontade de provar. 👀💜</p></div></li>
+      </ol>
+      <div class="sabores__fecho"><a class="botao botao--indigo" href="#pedidos"><span class="botao__texto">Fazer um pedido</span><span class="botao__seta"><svg aria-hidden="true"><use href="#i-seta"/></svg></span></a></div>
+    </section>
+
+    <!-- ===================== PEDIDOS ===================== -->
+    <section class="pedidos secao-sobe" id="pedidos" data-tema="claro" aria-labelledby="pedidos-titulo">
+      <div class="pedidos__cabeca">
+        <p class="rotulo rotulo--noite">Peça on-line</p>
+        <h2 class="titulo-xxl" id="pedidos-titulo" data-split>Escolha onde pedir.</h2>
+        <p class="lead" data-revela>Selecione a unidade mais próxima e faça seu pedido pela plataforma disponível.</p>
+      </div>
+
+      <div class="pedidos__conteudo">
+        <div class="pedidos__tabs" role="tablist" aria-label="Unidades com entrega">
+          <button class="pedidos__tab" type="button" role="tab" aria-selected="true" data-unidade="diamante">Diamante</button>
+          <button class="pedidos__tab" type="button" role="tab" aria-selected="false" data-unidade="barreiro">Barreiro</button>
+          <button class="pedidos__tab" type="button" role="tab" aria-selected="false" data-unidade="jardim">Jardim Industrial</button>
+        </div>
+
+        <div class="pedidos__painel">
+          <div class="pedidos__lista" role="tabpanel" data-painel="diamante" aria-label="Plataformas da unidade Diamante">
+            <a class="pedido-card" href="https://acaiimperiodiamante.mandarpedido.com/mobile/home?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio&amp;fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAadHyrveTLQe61n1145DjtoniA97uaTA-lCLCc8AG4xe-3PNuh4iH8o6sQEz-Q_aem_LepjmKpzPEBXGrZ3gsv4Zg&amp;utm_id=97760_v0_s00_e0_tv3" target="_blank" rel="noopener noreferrer" aria-label="Diamante — Fazer pedido pelo Anota AI, cardápio da loja, abre em nova aba"><img class="pedido-card__logo" src="/assets/delivery/anota-ai.png" alt="Logo Anota AI" width="868" height="520"><span class="pedido-card__identidade"><strong class="pedido-card__nome">Anota AI</strong><span class="pedido-card__subtitulo">Cardápio direto da loja · Diamante</span></span><span class="pedido-card__seta-wrap"><svg class="pedido-card__seta" aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+            <a class="pedido-card" href="https://www.ifood.com.br/delivery/belo-horizonte-mg/acai-imperio-diamante-diamante-barreiro/45c58a1c-c1d4-4008-9a49-6411929bb8bd?UTM_Medium=share" target="_blank" rel="noopener noreferrer" aria-label="Diamante — Fazer pedido pelo iFood, abre em nova aba"><img class="pedido-card__logo" src="/assets/delivery/ifood.png" alt="Logo iFood" width="914" height="710"><span class="pedido-card__identidade"><strong class="pedido-card__nome">iFood</strong><span class="pedido-card__subtitulo">Pedir pelo aplicativo · Diamante</span></span><span class="pedido-card__seta-wrap"><svg class="pedido-card__seta" aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+            <a class="pedido-card" href="https://oia.99app.com/dlp9/0AyxoL?share_media=WHATSAPP" target="_blank" rel="noopener noreferrer" aria-label="Diamante — Fazer pedido pelo 99Food, abre em nova aba"><img class="pedido-card__logo" src="/assets/delivery/99food.png" alt="Logo 99Food" width="596" height="410"><span class="pedido-card__identidade"><strong class="pedido-card__nome">99Food</strong><span class="pedido-card__subtitulo">Pedir pelo aplicativo · Diamante</span></span><span class="pedido-card__seta-wrap"><svg class="pedido-card__seta" aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+          </div>
+
+          <div class="pedidos__lista" role="tabpanel" data-painel="barreiro" aria-label="Plataformas da unidade Barreiro" hidden>
+            <a class="pedido-card" href="https://acaiimperiobarreiro.mandarpedido.com/mobile/home?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio&amp;fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAac2vG7zjnjSyv8UBEQFhHyqfp43Q3A0jEaC-P_QqlecmLF2RTPNymciJ2v6Qg_aem_jYE9ex1bLSXaXIK3QIjLaw&amp;utm_id=97760_v0_s00_e0_tv3" target="_blank" rel="noopener noreferrer" aria-label="Barreiro — Fazer pedido pelo Anota AI, cardápio da loja, abre em nova aba"><img class="pedido-card__logo" src="/assets/delivery/anota-ai.png" alt="Logo Anota AI" width="868" height="520"><span class="pedido-card__identidade"><strong class="pedido-card__nome">Anota AI</strong><span class="pedido-card__subtitulo">Cardápio direto da loja · Barreiro</span></span><span class="pedido-card__seta-wrap"><svg class="pedido-card__seta" aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+          </div>
+
+          <div class="pedidos__lista" role="tabpanel" data-painel="jardim" aria-label="Plataformas da unidade Jardim Industrial" hidden>
+            <a class="pedido-card" href="https://pedido.anota.ai/loja/acaiimperiojardimindustrial?f=ms" target="_blank" rel="noopener noreferrer" aria-label="Jardim Industrial — Fazer pedido pelo Anota AI, cardápio da loja, abre em nova aba"><img class="pedido-card__logo" src="/assets/delivery/anota-ai.png" alt="Logo Anota AI" width="868" height="520"><span class="pedido-card__identidade"><strong class="pedido-card__nome">Anota AI</strong><span class="pedido-card__subtitulo">Cardápio direto da loja · Jardim Industrial</span></span><span class="pedido-card__seta-wrap"><svg class="pedido-card__seta" aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+            <a class="pedido-card" href="https://www.ifood.com.br/delivery/contagem-mg/acai-imperio---industrial-jardim-industrial/af05c5c3-74d5-4e99-9793-7aa0bddd09d0?UTM_Medium=share" target="_blank" rel="noopener noreferrer" aria-label="Jardim Industrial — Fazer pedido pelo iFood, abre em nova aba"><img class="pedido-card__logo" src="/assets/delivery/ifood.png" alt="Logo iFood" width="914" height="710"><span class="pedido-card__identidade"><strong class="pedido-card__nome">iFood</strong><span class="pedido-card__subtitulo">Pedir pelo aplicativo · Jardim Industrial</span></span><span class="pedido-card__seta-wrap"><svg class="pedido-card__seta" aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+          </div>
+        </div>
+
+        <p class="pedidos__aviso">Quiosque Via Shopping: atendimento exclusivamente presencial (sem delivery).</p>
+      </div>
+    </section>
+
+    <!-- ===================== UNIDADES ===================== -->
+    <section class="unidades secao-sobe" id="unidades" data-tema="claro">
+      <div class="unidades__cabeca">
+        <p class="rotulo rotulo--noite">A empresa em Belo Horizonte</p>
+        <h2 class="titulo-xxl" data-split>Nossas unidades.</h2>
+        <p class="lead" data-revela>Quatro endereços em Belo Horizonte para pedir no delivery ou aproveitar presencialmente.</p>
+      </div>
+      <div class="unidades__grade">
+        <article class="unidade-card">
+          <div class="unidade-card__topo">
+            <span class="unidade-card__badge">Belo Horizonte · MG</span>
+            <span class="unidade-card__num">01</span>
+          </div>
+          <h3>Açaí Império Diamante</h3>
+          <p class="unidade-card__info">Loja física · Delivery e retirada</p>
+          <div class="unidade-card__acoes">
+            <a class="unidade-card__btn unidade-card__btn--primario" href="https://www.google.com/maps/search/?api=1&amp;query=A%C3%A7a%C3%AD+Imp%C3%A9rio+Diamante+Belo+Horizonte+MG" target="_blank" rel="noopener noreferrer" aria-label="Ver Açaí Império Diamante no Google Maps, abre em nova aba"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Google Maps</span></a>
+            <a class="unidade-card__btn" href="https://www.instagram.com/acaiimperiodiamante/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da unidade Diamante, abre em nova aba"><svg aria-hidden="true"><use href="#i-insta"/></svg><span>@acaiimperiodiamante</span></a>
+          </div>
+        </article>
+
+        <article class="unidade-card">
+          <div class="unidade-card__topo">
+            <span class="unidade-card__badge">Belo Horizonte · MG</span>
+            <span class="unidade-card__num">02</span>
+          </div>
+          <h3>Açaí Império Barreiro</h3>
+          <p class="unidade-card__info">Loja física · Delivery e retirada</p>
+          <div class="unidade-card__acoes">
+            <a class="unidade-card__btn unidade-card__btn--primario" href="https://www.google.com/maps/search/?api=1&amp;query=A%C3%A7a%C3%AD+Imp%C3%A9rio+Barreiro+Belo+Horizonte+MG" target="_blank" rel="noopener noreferrer" aria-label="Ver Açaí Império Barreiro no Google Maps, abre em nova aba"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Google Maps</span></a>
+            <a class="unidade-card__btn" href="https://www.instagram.com/acaiimperiobarreiro/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da unidade Barreiro, abre em nova aba"><svg aria-hidden="true"><use href="#i-insta"/></svg><span>@acaiimperiobarreiro</span></a>
+          </div>
+        </article>
+
+        <article class="unidade-card">
+          <div class="unidade-card__topo">
+            <span class="unidade-card__badge">Belo Horizonte · MG</span>
+            <span class="unidade-card__num">03</span>
+          </div>
+          <h3>Açaí Império Jardim Industrial</h3>
+          <p class="unidade-card__info">Loja física · Delivery e retirada</p>
+          <div class="unidade-card__acoes">
+            <a class="unidade-card__btn unidade-card__btn--primario" href="https://www.google.com/maps/search/?api=1&amp;query=A%C3%A7a%C3%AD+Imp%C3%A9rio+Jardim+Industrial+Belo+Horizonte+MG" target="_blank" rel="noopener noreferrer" aria-label="Ver Açaí Império Jardim Industrial no Google Maps, abre em nova aba"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Google Maps</span></a>
+            <a class="unidade-card__btn" href="https://www.instagram.com/acaiimperioindustrial/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da unidade Jardim Industrial, abre em nova aba"><svg aria-hidden="true"><use href="#i-insta"/></svg><span>@acaiimperioindustrial</span></a>
+          </div>
+        </article>
+
+        <article class="unidade-card">
+          <div class="unidade-card__topo">
+            <span class="unidade-card__badge">ViaShopping Barreiro · BH</span>
+            <span class="unidade-card__num">04</span>
+          </div>
+          <h3>Quiosque Via Shopping</h3>
+          <p class="unidade-card__info">Atendimento presencial · Sem delivery</p>
+          <div class="unidade-card__acoes">
+            <a class="unidade-card__btn unidade-card__btn--primario" href="https://www.instagram.com/acaiimperioquiosque/" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Quiosque Via Shopping, abre em nova aba"><svg aria-hidden="true"><use href="#i-insta"/></svg><span>@acaiimperioquiosque</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== QUALIDADE ===================== -->
+    <section class="qualidade secao-sobe" id="quality">
+      <div class="qualidade__topo">
+        <div class="qualidade__titulo">
+          <p class="rotulo rotulo--claro">Qualidade</p>
+          <h2 class="titulo-xl" data-split>Qualidade em cada etapa.</h2>
+          <p class="lead" data-revela>Cuidado com a conservação do produto e atenção ao que chega até você.</p>
+        </div>
+        <div class="qualidade__video">
+          <div class="qualidade__moldura">
+            <video src="/assets/video-acai-imperio.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Vídeo Açaí Império"></video>
+            <button class="qualidade__som" type="button" aria-label="Ativar som do vídeo" aria-pressed="false">
+              <svg class="qualidade__som-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor"/><path d="M22 9l-6 6M16 9l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <svg class="qualidade__som-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span>Ativar som</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <ol class="pilares">
+        <li class="pilar" data-revela>
+          <span class="pilar__icone"><svg aria-hidden="true"><use href="#i-escudo"/></svg></span>
+          <h3>Segurança dos alimentos</h3>
+          <p>Processos de cuidado e segurança acompanham o produto em cada etapa.</p>
+        </li>
+        <li class="pilar" data-revela>
+          <span class="pilar__icone"><svg aria-hidden="true"><use href="#i-termometro"/></svg></span>
+          <h3>Conservação congelada</h3>
+          <p>O açaí deve ser mantido congelado conforme as orientações da embalagem.</p>
+        </li>
+        <li class="pilar" data-revela>
+          <span class="pilar__icone"><svg aria-hidden="true"><use href="#i-lote"/></svg></span>
+          <h3>Informações do produto</h3>
+          <p>Consulte validade, conservação e demais dados diretamente no rótulo.</p>
+        </li>
+      </ol>
+
+      <figure class="citacao">
+        <blockquote>
+          <p data-acende>“A qualidade começa no cuidado com o produto e continua até a hora de servir.”</p>
+        </blockquote>
+        <figcaption>Política de qualidade e segurança de alimentos · Açaí Império</figcaption>
+      </figure>
+    </section>
+
+    <!-- Faixa corrida entre duas seções escuras: quebra o bloco e repete onde estamos -->
+    <div class="faixa" aria-hidden="true">
+      <div class="faixa__trilho" data-faixa>
+        <span>Belo Horizonte</span><svg><use href="#i-estrela"/></svg><span>Diamante</span><svg><use href="#i-estrela"/></svg><span>Barreiro</span><svg><use href="#i-estrela"/></svg><span>Jardim Industrial</span><svg><use href="#i-estrela"/></svg><span>Açaí cremoso</span><svg><use href="#i-estrela"/></svg><span>Com guaraná</span><svg><use href="#i-estrela"/></svg><span>Peça on-line</span><svg><use href="#i-estrela"/></svg>
+        <span>Belo Horizonte</span><svg><use href="#i-estrela"/></svg><span>Diamante</span><svg><use href="#i-estrela"/></svg><span>Barreiro</span><svg><use href="#i-estrela"/></svg><span>Jardim Industrial</span><svg><use href="#i-estrela"/></svg><span>Açaí cremoso</span><svg><use href="#i-estrela"/></svg><span>Com guaraná</span><svg><use href="#i-estrela"/></svg><span>Peça on-line</span><svg><use href="#i-estrela"/></svg>
+      </div>
+    </div>
+
+    <!-- ===================== AVALIAÇÕES ===================== -->
+    <section class="avaliacoes secao-sobe" id="avaliacoes" aria-labelledby="avaliacoes-titulo">
+      <div class="avaliacoes__cabeca">
+        <p class="rotulo rotulo--claro">Opiniões no Google</p>
+        <h2 class="titulo-xxl" id="avaliacoes-titulo" data-split>Quem prova, recomenda.</h2>
+        <p class="lead" data-revela>Avaliações reais de clientes no Google sobre o sabor e o atendimento do Açaí Império.</p>
+      </div>
+
+      <div class="avaliacoes__palco">
+        <div class="avaliacoes__trilho" role="region" aria-label="Avaliações de clientes no Google" tabindex="0">
+          <article class="review-card">
+            <div class="review-card__topo">
+              <div class="review-card__perfil">
+                <span class="review-card__avatar" aria-hidden="true">F</span>
+                <div>
+                  <strong class="review-card__autor">Fabiane Cristine</strong>
+                  <span class="review-card__meta">8 avaliações · 2 fotos</span>
+                </div>
+              </div>
+              <span class="review-card__badge">Google</span>
+            </div>
+            <div class="review-card__nota-linha">
+              <span class="review-card__estrelas" aria-label="5 de 5 estrelas">★★★★★</span>
+              <span class="review-card__data">6 meses atrás</span>
+            </div>
+            <p class="review-card__texto">“Não conheço açaí melhor!! Esses sabores, esses cremes, tudo muito bom! Produto de muita qualidade! Estou viciada e super recomendo! Sempre bem atendida, na loja e no online!”</p>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__topo">
+              <div class="review-card__perfil">
+                <span class="review-card__avatar review-card__avatar--lavanda" aria-hidden="true">L</span>
+                <div>
+                  <strong class="review-card__autor">Lorraine Moreira Nunes</strong>
+                  <span class="review-card__meta">Local Guide · 129 avaliações · 218 fotos</span>
+                </div>
+              </div>
+              <span class="review-card__badge">Google</span>
+            </div>
+            <div class="review-card__nota-linha">
+              <span class="review-card__estrelas" aria-label="4 de 5 estrelas">★★★★☆</span>
+              <span class="review-card__data">3 meses atrás</span>
+            </div>
+            <p class="review-card__texto">“Adorei o açaí de lá, como não gosto de coisas muito doces, lá eles fizeram no ponto.”</p>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__topo">
+              <div class="review-card__perfil">
+                <span class="review-card__avatar review-card__avatar--verde" aria-hidden="true">S</span>
+                <div>
+                  <strong class="review-card__autor">Silvania alves da silva</strong>
+                  <span class="review-card__meta">Local Guide · 62 avaliações · 15 fotos</span>
+                </div>
+              </div>
+              <span class="review-card__badge">Google</span>
+            </div>
+            <div class="review-card__nota-linha">
+              <span class="review-card__estrelas" aria-label="5 de 5 estrelas">★★★★★</span>
+              <span class="review-card__data">um ano atrás</span>
+            </div>
+            <p class="review-card__texto">“Fui duas vezes, gostei lugar família.”</p>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__topo">
+              <div class="review-card__perfil">
+                <span class="review-card__avatar review-card__avatar--laranja" aria-hidden="true">L</span>
+                <div>
+                  <strong class="review-card__autor">Larissa Ribeiro</strong>
+                  <span class="review-card__meta">5 avaliações</span>
+                </div>
+              </div>
+              <span class="review-card__badge">Google</span>
+            </div>
+            <div class="review-card__nota-linha">
+              <span class="review-card__estrelas" aria-label="5 de 5 estrelas">★★★★★</span>
+              <span class="review-card__data">3 semanas atrás</span>
+            </div>
+            <p class="review-card__texto">“Pedi pelo iFood e simplesmente tive um dos melhores atendimentos e rápido em um chat até hoje!! Me ajudaram com agilidade e compreensão. Ainda não recebi o pedido mas fiz questão de deixar aqui a avaliação pois sei da qualidade do açaí!!!”</p>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__topo">
+              <div class="review-card__perfil">
+                <span class="review-card__avatar" aria-hidden="true">A</span>
+                <div>
+                  <strong class="review-card__autor">Arthur</strong>
+                  <span class="review-card__meta">1 avaliação</span>
+                </div>
+              </div>
+              <span class="review-card__badge">Google</span>
+            </div>
+            <div class="review-card__nota-linha">
+              <span class="review-card__estrelas" aria-label="5 de 5 estrelas">★★★★★</span>
+              <span class="review-card__data">8 meses atrás</span>
+            </div>
+            <div class="review-card__texto review-card__texto--longo">
+              <p>“Peço no Açaí Império há 4 anos e nunca tive nada a reclamar. Sempre foi uma experiência excelente! O preço é justo, o atendimento é muito bom, rápido, educado e atencioso, e dá pra ver o cuidado que eles têm com cada pedido. O açaí é delicioso, bem consistente e de ótima qualidade, sem aquele gosto artificial que alguns lugares têm.”</p>
+              <p>“Em relação aos recheios, sempre vêm bem servidos, na medida certa: caprichados, mas sem exagero, o que deixa tudo muito equilibrado e nada enjoativo. Além disso, os ingredientes são frescos e combinam muito bem entre si. Com certeza é um dos melhores lugares pra pedir açaí. Recomendo demais!”</p>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__topo">
+              <div class="review-card__perfil">
+                <span class="review-card__avatar review-card__avatar--verde" aria-hidden="true">F</span>
+                <div>
+                  <strong class="review-card__autor">Fabiane Cristine</strong>
+                  <span class="review-card__meta">8 avaliações · 2 fotos</span>
+                </div>
+              </div>
+              <span class="review-card__badge">Google</span>
+            </div>
+            <div class="review-card__nota-linha">
+              <span class="review-card__estrelas" aria-label="5 de 5 estrelas">★★★★★</span>
+              <span class="review-card__data">6 meses atrás</span>
+            </div>
+            <p class="review-card__texto">“Maravilhoso!! Atendimento muito bom, super atenciosos e o melhor açaí que já tomei. Super indico!”</p>
+          </article>
+        </div>
+
+        <div class="avaliacoes__controles">
+          <button class="avaliacoes__seta avaliacoes__seta--prev" type="button" aria-label="Avaliação anterior">
+            <svg aria-hidden="true"><use href="#i-seta"/></svg>
+          </button>
+          <span class="avaliacoes__dica">Deslize para ler mais</span>
+          <button class="avaliacoes__seta avaliacoes__seta--next" type="button" aria-label="Próxima avaliação">
+            <svg aria-hidden="true"><use href="#i-seta"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Palco do pote 3D: fixo, não bloqueia clique. Fica FORA do hero de propósito: dentro dele, o
+       z-index da seção (contexto de empilhamento) prendia o pote atrás da história, que subia e
+       cortava o derrame com uma linha reta. Aqui ele passa por cima da seção amarela enquanto
+       encolhe e gira. Cabeçalho (100) e flutuantes (90) continuam por cima dele. -->
+  <canvas class="pote-palco" aria-hidden="true"></canvas>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="rodape secao-sobe">
+    <div class="rodape__grade">
+      <div class="rodape__marca">
+        <div class="brand-wordmark brand-wordmark--footer">Açaí Império</div>
+        <p>Açaí brasileiro.<br>Feito para Belo Horizonte.</p>
+      </div>
+      <nav class="rodape__nav" aria-label="Navegação do rodapé">
+        <p class="rodape__titulo">Navegue</p>
+        <a href="#story">Nossa história</a>
+        <a href="#pedidos">Pedidos</a>
+        <a href="#quality">Qualidade</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="#unidades">Unidades</a>
+      </nav>
+      <div class="rodape__contato">
+        <p class="rodape__titulo">Açaí Império em BH</p>
+        
+        <a href="#unidades">Encontre uma unidade</a>
+        <p>Belo Horizonte · Minas Gerais</p>
+      </div>
+      <div class="rodape__social">
+        <p class="rodape__titulo">Peça on-line</p>
+        <a href="https://acaiimperiodiamante.mandarpedido.com/mobile/home?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAacgprq9zBjWndXC2zgRWA9tTckT3_Mnm4dFsmHu6OKjxinkiNh8DIjXUvJyrw_aem_XHL1LHDlTTBXeGFgEyGoGA&utm_id=97760_v0_s00_e0_tv3" target="_blank" rel="noopener noreferrer">Anota AI</a>
+        <a href="https://www.ifood.com.br/delivery/belo-horizonte-mg/acai-imperio-diamante-diamante-barreiro/45c58a1c-c1d4-4008-9a49-6411929bb8bd?UTM_Medium=share" target="_blank" rel="noopener noreferrer">iFood</a>
+        <a href="https://oia.99app.com/dlp9/0AyxoL?share_media=WHATSAPP" target="_blank" rel="noopener noreferrer">99Food</a>
+      </div>
+    </div>
+    <div class="rodape__gigante" aria-hidden="true"><img src="/assets/brand/acai-imperio-escudo.png" alt="" width="1221" height="1288" loading="lazy"></div>
+    <div class="rodape__base">
+      <p>© 2026 Açaí Império</p>
+      <p>HACCP · ISO 22000:2018</p>
+      <!-- Assinatura do Hebert Dev -->
+      <a class="rodape__credito" href="https://www.hebertfreitas.dev/" target="_blank" rel="noopener noreferrer">Desenvolvido por <strong>Hebert Dev</strong></a>
+      <a href="#top">Voltar ao início ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

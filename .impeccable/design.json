@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T16:40:45Z",
+  "title": "Design System: Açaí Império",
+  "extensions": {
+    "colorMeta": {
+      "wine": { "role": "primary", "displayName": "Vinho escuro", "canonical": "#140617" },
+      "plum": { "role": "primary", "displayName": "Ameixa", "canonical": "#280B2B" },
+      "pulp": { "role": "primary", "displayName": "Polpa", "canonical": "#340C38" },
+      "label": { "role": "secondary", "displayName": "Rótulo", "canonical": "#47102E" },
+      "shield": { "role": "secondary", "displayName": "Escudo roxo", "canonical": "#4A1A7E" },
+      "forest": { "role": "secondary", "displayName": "Verde mata", "canonical": "#152E22" },
+      "lime": { "role": "tertiary", "displayName": "Lima", "canonical": "#B8D935" },
+      "gold": { "role": "tertiary", "displayName": "Ouro", "canonical": "#F2C94C" },
+      "cream": { "role": "neutral", "displayName": "Creme", "canonical": "#F4EFE6" },
+      "ink": { "role": "neutral", "displayName": "Tinta", "canonical": "#230B28" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Fraunces Display", "purpose": "Short editorial statements and section headings." },
+      "body": { "displayName": "Plus Jakarta Sans", "purpose": "Body copy and controls." },
+      "label": { "displayName": "Plus Jakarta Sans Label", "purpose": "Eyebrows and small status labels." }
+    },
+    "shadows": [
+      { "name": "gold-action", "value": "0 8px 25px rgb(242 201 76 / 15%)", "purpose": "Subtle lift for the primary action." },
+      { "name": "pot-depth", "value": "0 28px 30px rgb(5 0 7 / 38%)", "purpose": "Ground the illustrative pot." },
+      { "name": "order-feedback", "value": "0 10px 35px rgb(5 0 7 / 40%)", "purpose": "Separate temporary delivery-channel feedback from the scene." }
+    ],
+    "motion": [
+      { "name": "scroll-progress", "value": "smoothstep over normalized progress 0–1", "purpose": "Deterministic reversible scroll-driven changes with no overshoot." },
+      { "name": "render-pause", "value": "IntersectionObserver plus document.visibilityState", "purpose": "Stop state rendering outside the viewport or in hidden tabs." },
+      { "name": "reduced-motion", "value": "static flow; no sticky scrub", "purpose": "Provide a complete no-scrub composition." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "760px" },
+      { "name": "compact", "value": "390px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Gold delivery action with an honest configured/unconfigured response.",
+      "html": "<button class=\"ds-primary\" type=\"button\">Pedir no Delivery</button>",
+      "css": ".ds-primary { min-height: 52px; padding: 0 23px; border: 0; border-radius: 999px; background: #F2C94C; color: #230B28; font: 700 13px 'Plus Jakarta Sans', sans-serif; } .ds-primary:hover { transform: translateY(-2px); } .ds-primary:focus-visible { outline: 3px solid #F4EFE6; outline-offset: 4px; } .ds-primary:active { transform: translateY(0); }"
+    },
+    {
+      "name": "Light Action",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "Cream action on the dark pour panel.",
+      "html": "<button class=\"ds-light\" type=\"button\">Montar meu açaí</button>",
+      "css": ".ds-light { min-height: 52px; padding: 0 23px; border: 0; border-radius: 999px; background: #F4EFE6; color: #230B28; font: 700 13px 'Plus Jakarta Sans', sans-serif; } .ds-light:hover { transform: translateY(-2px); } .ds-light:focus-visible { outline: 3px solid #F2C94C; outline-offset: 4px; } .ds-light:active { transform: translateY(0); }"
+    },
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "description": "Wordmark, provisional badge and delivery action.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#inicio\">Açaí Império</a></nav>",
+      "css": ".ds-nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; color: #F4EFE6; background: #140617; } .ds-nav a { color: inherit; text-decoration: none; } .ds-nav a:focus-visible { outline: 3px solid #F2C94C; outline-offset: 4px; } .ds-nav a:hover { color: #F2C94C; }"
+    },
+    {
+      "name": "Quality Chip",
+      "kind": "chip",
+      "description": "A small outlined product attribute label; content needs brand confirmation.",
+      "html": "<span class=\"ds-chip\">Polpa pura</span>",
+      "css": ".ds-chip { min-height: 40px; display: inline-flex; align-items: center; padding: 0 14px; border: 1px solid #B8D935; border-radius: 999px; color: #F4EFE6; background: #280B2B; font: 600 12px 'Plus Jakarta Sans', sans-serif; }"
+    },
+    {
+      "name": "Prototype Badge",
+      "kind": "chip",
+      "description": "Marks the pot mockup and copy as provisional in review builds.",
+      "html": "<span class=\"ds-badge\">Mockup 2.5D provisório · copy a validar</span>",
+      "css": ".ds-badge { padding: 8px 12px; border: 1px solid rgb(244 239 230 / 30%); border-radius: 999px; color: rgb(244 239 230 / 76%); background: #140617; font: 700 10px 'Plus Jakarta Sans', sans-serif; letter-spacing: .08em; text-transform: uppercase; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Amazônia em movimento.",
+    "overview": "The page opens like a botanical, sensory editorial scene: a dark wine ground, a sculptural pot and lid, and pulp-colored curtains. A reversible scroll story carries the visitor from the front label through the opening and pour into a light section about the brand. Fraunces gives the main statements a human, tactile voice. Plus Jakarta Sans keeps the controls and explanatory copy direct. The approved direction avoids sports styling, blue, orange, turquoise, and condensed all-caps display type.",
+    "keyCharacteristics": [
+      "Deep wine and pulp violet are the main surfaces.",
+      "Gold and lime are reserved for high-contrast actions and small accents.",
+      "The pot and lid are authored SVG forms, marked as a provisional 2.5D mockup.",
+      "Scroll positions map to deterministic reversible states."
+    ],
+    "rules": [],
+    "dos": [
+      "Do keep the approved palette and the two self-hosted type families.",
+      "Do map scroll state to the same transforms in either scroll direction.",
+      "Do keep the provisional mockup and pending-copy marker visible in review builds.",
+      "Do check the compact 320px layout and reduced-motion flow."
+    ],
+    "donts": [
+      "Don't present origin, purity, texture, or fulfillment copy as verified until the brand confirms it.",
+      "Don't add product schema or customer/service facts without evidence.",
+      "Don't add a catalog or footer to this surface.",
+      "Don't add WebGL, a scroll hijacking library, sports motifs, blue, orange, or turquoise."
+    ]
+  }
+}
