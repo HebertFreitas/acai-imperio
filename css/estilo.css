@@ -950,6 +950,11 @@ main > section, .faixa, .rodape { position: relative; z-index: 2; }
   .pedido-card__logo { width: 70px; height: 48px; border-radius: 12px; }
   .pedido-card__seta-wrap { width: 40px; height: 40px; }
   .pedido-card__nome { font-size: 1.2rem; }
+  .historia { padding: 104px var(--margem) 72px; }
+  .historia__topo { margin-bottom: 44px; }
+  .pedidos, .unidades, .qualidade { padding: 76px var(--margem); }
+  .avaliacoes { padding: 76px 0; }
+  .pedidos__cabeca, .unidades__cabeca, .avaliacoes__cabeca { margin-bottom: 36px; }
   .unidades__grade, .avaliacoes__grade { grid-template-columns: minmax(0, 1fr); }
   .unidade-card { min-height: 235px; }
   .futuro__base { grid-template-columns: minmax(0, 1fr); }
